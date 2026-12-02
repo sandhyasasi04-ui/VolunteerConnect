@@ -1,0 +1,9 @@
+{% extends "planner/base.html" %}
+{% block title %}Not allowed{% endblock %}
+{% block content %}
+<section class="panel narrow empty">
+  <h1>You don't have permission for that</h1>
+  <p class="muted">Your role cannot perform this action. If you requested a higher role, an administrator must approve it first.</p>
+  <a class="btn primary" href="{% url 'dashboard' %}">Back to dashboard</a>
+</section>
+{% endblock %}

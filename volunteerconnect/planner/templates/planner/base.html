@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}VolunteerConnect{% endblock %} | Live Shift Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'planner/css/app.css' %}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+  {% if user.is_authenticated %}
+  <header class="nav">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark"></span>VolunteerConnect</a>
+    <nav class="nav-links">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'shifts' %}">Shifts</a>
+      <a href="{% url 'audit' %}">Audit trail</a>
+      {% if can_manage %}<a href="{% url 'shift_create' %}">Publish shift</a><a href="{% url 'event_create' %}">New event</a>{% endif %}
+      {% if is_admin %}<a href="{% url 'roles' %}">Roles</a>{% endif %}
+    </nav>
+    <div class="nav-user">
+      <span class="chip">{{ user.first_name|default:user.username }} &middot; {{ my_role_label }}{% if not me.role_approved %} (pending){% endif %}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost small">Log out</button></form>
+    </div>
+  </header>
+  {% endif %}
+  <div class="toasts" id="toasts" aria-live="polite">
+    {% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}
+  </div>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <script src="{% static 'planner/js/common.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

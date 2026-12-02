@@ -1,0 +1,20 @@
+{% extends "planner/base.html" %}
+{% block title %}Log in{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="brand big"><span class="brand-mark"></span>VolunteerConnect</div>
+  <h1>Fill every shift, without the double-booking.</h1>
+  <p class="muted">Log in to see live vacancies, sign up for shifts and follow schedule changes as they happen.</p>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>Username {{ form.username }}</label>
+    <label>Password {{ form.password }}</label>
+    {% if form.errors %}<p class="error">Wrong username or password. Check both and try again.</p>{% endif %}
+    <button class="btn primary">Log in</button>
+  </form>
+  <p class="muted">New here? <a href="{% url 'register' %}">Create an account</a></p>
+  <p class="hint">Demo logins after seeding: <b>admin</b>, <b>organizer1</b>, <b>lead_reg</b>, <b>vol1</b> (password in README).</p>
+</section>
+{% endblock %}

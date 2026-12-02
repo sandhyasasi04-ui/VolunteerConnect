@@ -1,0 +1,25 @@
+{% extends "planner/base.html" %}
+{% block title %}Roles{% endblock %}
+{% block content %}
+<h1>Role approvals</h1>
+<section class="panel">
+  <h2>Waiting for approval</h2>
+  {% if pending %}
+  <div class="table-wrap"><table class="table"><thead><tr><th>Person</th><th>Requested role</th><th>Zone</th><th></th></tr></thead><tbody>
+    {% for p in pending %}
+    <tr><td>{{ p.display_name }}</td><td>{{ p.get_role_display }}</td><td>{{ p.zone|default:"-" }}</td>
+      <td class="row">
+        <form method="post" action="{% url 'roles_decide' p.id 'approve' %}">{% csrf_token %}<button class="btn small primary">Approve</button></form>
+        <form method="post" action="{% url 'roles_decide' p.id 'reject' %}">{% csrf_token %}<button class="btn small ghost">Decline</button></form>
+      </td></tr>
+    {% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty"><p class="muted">No pending requests. New organizer and zone-lead requests will appear here.</p></div>{% endif %}
+</section>
+<section class="panel">
+  <h2>Everyone else</h2>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Person</th><th>Role</th><th>Zone</th></tr></thead><tbody>
+    {% for p in people %}<tr><td>{{ p.display_name }}</td><td>{{ p.get_role_display }}</td><td>{{ p.zone|default:"-" }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

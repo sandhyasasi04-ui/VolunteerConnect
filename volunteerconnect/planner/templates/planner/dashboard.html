@@ -1,0 +1,77 @@
+{% extends "planner/base.html" %}
+{% load static %}
+{% block title %}Live dashboard{% endblock %}
+{% block bodyclass %}dash{% endblock %}
+{% block content %}
+<div id="app" data-state-url="{% url 'api_state' %}" data-shifts-base="{% url 'shifts' %}" data-role="{{ my_role }}"
+     data-can-manage="{% if can_manage %}1{% else %}0{% endif %}">
+
+  <section class="hero">
+    <div>
+      <h1>Hello, {{ user.first_name|default:user.username }}. Here's the roster right now.</h1>
+      <p class="muted" id="hero-sub">Seats, clashes and changes update by themselves every few seconds.</p>
+    </div>
+    <div class="live" id="live" data-state="connecting">
+      <span class="dot"></span>
+      <div><b id="live-title">Connecting...</b><small id="live-sub">Waiting for the first update</small></div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track" id="ribbon">
+      <span>Live vacancies</span><span>Clash guard</span><span>Last-seat protection</span><span>Waitlist auto-promotion</span>
+      <span>Role approvals</span><span>Capacity changes keep history</span><span>Zone attendance</span><span>Full audit trail</span>
+      <span>Live vacancies</span><span>Clash guard</span><span>Last-seat protection</span><span>Waitlist auto-promotion</span>
+      <span>Role approvals</span><span>Capacity changes keep history</span><span>Zone attendance</span><span>Full audit trail</span>
+    </div>
+  </div>
+
+  <div class="ticker" id="ticker-wrap" aria-label="Live activity">
+    <b class="ticker-label"><span class="dot"></span>Now</b>
+    <div class="ticker-view"><div class="ticker-track" id="ticker"><span>Waiting for live activity...</span></div></div>
+  </div>
+
+  <section class="stats">
+    <div class="stat"><span class="num" data-stat="vacancies">0</span><label>Seats open</label></div>
+    <div class="stat"><span class="num" data-stat="open_shifts">0</span><label>Upcoming shifts</label></div>
+    <div class="stat"><span class="num" data-stat="confirmed">0</span><label>Volunteers confirmed</label></div>
+    <div class="stat"><span class="num" data-stat="waitlisted">0</span><label>On waitlists</label></div>
+    <div class="stat"><span class="num" data-stat="mine">0</span><label>My confirmed shifts</label></div>
+  </section>
+
+  <div class="layout">
+    <section>
+      <div class="row between"><h2>Upcoming shifts</h2><a class="btn ghost small" href="{% url 'shifts' %}">Search and filter</a></div>
+      <div class="shift-grid" id="shifts"></div>
+      <div class="empty panel" id="shifts-empty" hidden>
+        <h3>No upcoming shifts yet</h3>
+        <p class="muted">When an organizer publishes a shift it appears here within seconds.</p>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>Zone load</h2>
+        <div id="zones"><p class="muted">Loading zones...</p></div>
+      </div>
+      <div class="panel">
+        <h2>Announcements</h2>
+        <ul class="news" id="news"><li class="muted">Nothing announced yet.</li></ul>
+        {% if can_announce %}
+        <form method="post" action="{% url 'announcement_create' %}" class="stack compact">
+          {% csrf_token %}
+          {{ announce_form.title }}{{ announce_form.body }}{{ announce_form.zone }}
+          <button class="btn primary small">Send announcement</button>
+        </form>
+        {% endif %}
+      </div>
+      <div class="panel">
+        <h2>Live activity</h2>
+        <ul class="feed" id="feed"><li class="muted">No activity yet.</li></ul>
+        <a class="muted" href="{% url 'audit' %}">Open full audit trail</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'planner/js/dashboard.js' %}" defer></script>{% endblock %}

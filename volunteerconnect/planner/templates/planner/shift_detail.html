@@ -1,0 +1,60 @@
+{% extends "planner/base.html" %}
+{% block title %}{{ shift.title }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="row between">
+    <div>
+      <h1>{{ shift.title }}</h1>
+      <p class="muted">{{ shift.event.name }} &middot; {{ shift.zone.name }} &middot; {{ window }}</p>
+    </div>
+    <span class="pill {{ shift.status }}">{{ shift.status }}</span>
+  </div>
+  <div class="mini-stats">
+    <div><b>{{ shift.confirmed }}/{{ shift.capacity }}</b><span>confirmed</span></div>
+    <div><b>{{ vacancies }}</b><span>seats open</span></div>
+    <div><b>{{ shift.waitlisted }}</b><span>waitlisted</span></div>
+  </div>
+  <div class="row">
+    {% if shift.status == "open" %}
+    <form method="post" action="{% if my_signup %}{% url 'shift_withdraw' shift.id %}{% else %}{% url 'shift_signup' shift.id %}{% endif %}">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <button class="btn {% if my_signup %}ghost{% else %}primary{% endif %}">{% if my_signup %}Withdraw ({{ my_signup.status }}){% elif vacancies == 0 %}Join waitlist{% else %}Sign up{% endif %}</button>
+    </form>
+    {% endif %}
+    {% if can_manage and shift.status == "open" %}
+      <a class="btn ghost" href="{% url 'shift_edit' shift.id %}">Edit / change capacity</a>
+      <form method="post" action="{% url 'shift_cancel' shift.id %}" onsubmit="return confirm('Cancel this shift for everyone?');">
+        {% csrf_token %}<input type="hidden" name="next" value="{% url 'shifts' %}"><button class="btn danger">Cancel shift</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+
+{% if can_roster %}
+<section class="panel">
+  <h2>Roster</h2>
+  {% if roster %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Volunteer</th><th>Status</th><th>Attendance</th>{% if can_mark %}<th>Mark</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for s in roster %}
+      <tr>
+        <td>{{ s.volunteer.display_name }}</td>
+        <td><span class="pill {{ s.status }}">{{ s.status }}</span></td>
+        <td>{% if s.attendance %}{{ s.attendance.status }}{% else %}<span class="muted">not marked</span>{% endif %}</td>
+        {% if can_mark %}<td>
+          {% if s.status == "confirmed" %}
+          <form method="post" action="{% url 'attendance_mark' s.id %}" class="row">
+            {% csrf_token %}
+            <button class="btn small primary" name="status" value="present">Present</button>
+            <button class="btn small ghost" name="status" value="absent">Absent</button>
+          </form>{% endif %}
+        </td>{% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<div class="empty"><p class="muted">Nobody has signed up yet.</p></div>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

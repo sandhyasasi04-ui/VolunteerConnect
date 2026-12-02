@@ -1,0 +1,42 @@
+{% extends "planner/base.html" %}
+{% block title %}Shifts{% endblock %}
+{% block content %}
+<h1>Upcoming shifts</h1>
+<form class="filters panel" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search title, event or zone">
+  <select name="zone"><option value="">All zones</option>
+    {% for z in zones %}<option value="{{ z.id }}" {% if zone == z.id|stringformat:"s" %}selected{% endif %}>{{ z.name }}</option>{% endfor %}
+  </select>
+  <select name="availability">
+    <option value="all" {% if availability == "all" %}selected{% endif %}>Any availability</option>
+    <option value="open" {% if availability == "open" %}selected{% endif %}>Has vacancies</option>
+    <option value="full" {% if availability == "full" %}selected{% endif %}>Full</option>
+    <option value="mine" {% if availability == "mine" %}selected{% endif %}>My shifts</option>
+  </select>
+  <button class="btn primary">Apply filters</button>
+</form>
+{% if shifts %}
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Shift</th><th>Zone</th><th>When</th><th>Seats</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for s in shifts %}
+    <tr>
+      <td><a href="{% url 'shift_detail' s.id %}"><b>{{ s.title }}</b></a><br><small class="muted">{{ s.event.name }}</small></td>
+      <td>{{ s.zone.name }}</td>
+      <td>{{ s.start|date:"D d M, H:i" }} - {{ s.end|date:"H:i" }}</td>
+      <td>{{ s.confirmed }}/{{ s.capacity }}{% if s.waitlisted %} <small class="muted">(+{{ s.waitlisted }} waiting)</small>{% endif %}</td>
+      <td>{% if s.my_status %}<span class="pill {{ s.my_status }}">{{ s.my_status }}</span>{% elif s.vacancies == 0 %}<span class="pill full">full</span>{% else %}<span class="pill ok">{{ s.vacancies }} open</span>{% endif %}</td>
+      <td>
+        <form method="post" action="{% if s.my_status %}{% url 'shift_withdraw' s.id %}{% else %}{% url 'shift_signup' s.id %}{% endif %}">
+          {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn small {% if s.my_status %}ghost{% else %}primary{% endif %}">{% if s.my_status %}Withdraw{% elif s.vacancies == 0 %}Join waitlist{% else %}Sign up{% endif %}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<div class="empty panel"><h3>No shifts match these filters</h3><p class="muted">Clear the search or choose another zone. Organizers can publish new shifts from the menu.</p><a class="btn ghost" href="{% url 'shifts' %}">Clear filters</a></div>
+{% endif %}
+{% endblock %}

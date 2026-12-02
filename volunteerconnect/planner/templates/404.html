@@ -1,0 +1,9 @@
+{% extends "planner/base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<section class="panel narrow empty">
+  <h1>We can't find that page</h1>
+  <p class="muted">The shift or page may have been removed. Head back and pick from the live list.</p>
+  <a class="btn primary" href="{% url 'dashboard' %}">Back to dashboard</a>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "planner/base.html" %}
+{% block title %}Audit trail{% endblock %}
+{% block content %}
+<h1>Audit trail</h1>
+<p class="muted">Every action: who, when, old state, new state and result. Rejected actions are kept too.</p>
+<form class="filters panel" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search actor, action or detail">
+  <select name="result">
+    <option value="">Any result</option>
+    <option value="accepted" {% if result == "accepted" %}selected{% endif %}>Accepted</option>
+    <option value="rejected" {% if result == "rejected" %}selected{% endif %}>Rejected</option>
+    <option value="ignored" {% if result == "ignored" %}selected{% endif %}>Ignored duplicate</option>
+  </select>
+  <button class="btn primary">Apply filters</button>
+</form>
+{% if page.object_list %}
+<div class="table-wrap"><table class="table audit">
+  <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Old state</th><th>New state</th><th>Result</th><th>Detail</th></tr></thead>
+  <tbody>
+  {% for a in page %}
+    <tr><td>{{ a.created_at|date:"d M H:i:s" }}</td><td>{{ a.actor_name }}</td><td>{{ a.action }}</td>
+      <td><code>{{ a.old_state|default:"-" }}</code></td><td><code>{{ a.new_state|default:"-" }}</code></td>
+      <td><span class="pill {{ a.result }}">{{ a.result }}</span></td><td>{{ a.detail }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<div class="row pager">
+  {% if page.has_previous %}<a class="btn ghost small" href="?page={{ page.previous_page_number }}&q={{ q }}&result={{ result }}">Newer</a>{% endif %}
+  <span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn ghost small" href="?page={{ page.next_page_number }}&q={{ q }}&result={{ result }}">Older</a>{% endif %}
+</div>
+{% else %}
+<div class="empty panel"><h3>No audit entries match</h3><p class="muted">Sign up for a shift or change a capacity and the entry will appear here.</p></div>
+{% endif %}
+{% endblock %}

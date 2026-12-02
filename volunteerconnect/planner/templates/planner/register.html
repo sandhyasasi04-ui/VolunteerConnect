@@ -1,0 +1,21 @@
+{% extends "planner/base.html" %}
+{% block title %}Create account{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="brand big"><span class="brand-mark"></span>VolunteerConnect</div>
+  <h1>Create your account</h1>
+  <p class="muted">Use a first name only. Do not enter Aadhaar, health, financial or address details.</p>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {% for f in form %}
+      <label>{{ f.label }} {{ f }}
+        {% if f.help_text %}<small class="muted">{{ f.help_text|safe }}</small>{% endif %}
+        {% for e in f.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </label>
+    {% endfor %}
+    <button class="btn primary">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+{% endblock %}
