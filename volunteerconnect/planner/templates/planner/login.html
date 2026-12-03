@@ -1,20 +1,112 @@
 {% extends "planner/base.html" %}
-{% block title %}Log in{% endblock %}
+{% block title %}Welcome Back{% endblock %}
 {% block bodyclass %}auth{% endblock %}
+
 {% block content %}
-<section class="auth-card">
-  <div class="brand big"><span class="brand-mark"></span>VolunteerConnect</div>
-  <h1>Fill every shift, without the double-booking.</h1>
-  <p class="muted">Log in to see live vacancies, sign up for shifts and follow schedule changes as they happen.</p>
-  <form method="post" class="stack">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    <label>Username {{ form.username }}</label>
-    <label>Password {{ form.password }}</label>
-    {% if form.errors %}<p class="error">Wrong username or password. Check both and try again.</p>{% endif %}
-    <button class="btn primary">Log in</button>
-  </form>
-  <p class="muted">New here? <a href="{% url 'register' %}">Create an account</a></p>
-  <p class="hint">Demo logins after seeding: <b>admin</b>, <b>organizer1</b>, <b>lead_reg</b>, <b>vol1</b> (password in README).</p>
+
+<section class="vc-login">
+
+  <div class="vc-showcase">
+
+    <div class="vc-brand">
+      <span class="vc-logo">VC</span>
+      VolunteerConnect
+    </div>
+
+    <div class="vc-tag">SMART VOLUNTEER MANAGEMENT</div>
+
+    <div class="vc-slide active">
+      <div class="vc-illustration">📅</div>
+      <h1>Make every shift count.</h1>
+      <p>Organize volunteers, manage schedules and prevent booking conflicts.</p>
+    </div>
+
+    <div class="vc-slide" hidden>
+      <div class="vc-illustration">📊</div>
+      <h1>Turn activity into insights.</h1>
+      <p>Monitor live vacancies, shift capacity and zone-wise performance.</p>
+    </div>
+
+    <div class="vc-slide" hidden>
+      <div class="vc-illustration">🤝</div>
+      <h1>Connect. Coordinate. Contribute.</h1>
+      <p>Bring volunteers and organizers together in one workspace.</p>
+    </div>
+
+    <div class="vc-dots">
+      <button type="button" class="vc-dot active" aria-label="Slide 1"></button>
+      <button type="button" class="vc-dot" aria-label="Slide 2"></button>
+      <button type="button" class="vc-dot" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="vc-footer">
+      Connect people. Create impact.
+    </div>
+
+  </div>
+
+  <div class="vc-form-panel">
+
+    <div class="vc-top">
+      <button type="button" id="vc-theme" class="vc-theme">
+        ☀ Light mode
+      </button>
+    </div>
+
+    <span class="vc-logo">VC</span>
+
+    <h1>Welcome back</h1>
+
+    <p class="muted">
+      Sign in to your volunteer workspace.
+    </p>
+
+    <form method="post" class="stack">
+
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <label>
+        Username
+        {{ form.username }}
+      </label>
+
+      <label for="{{ form.password.id_for_label }}">
+        Password
+      </label>
+
+      <div class="vc-password">
+        {{ form.password }}
+        <button type="button" id="vc-password-toggle">
+          Show
+        </button>
+      </div>
+
+      {% if form.errors %}
+      <p class="error">
+        Unable to sign in. Please check your credentials.
+      </p>
+      {% endif %}
+
+      <button type="submit" class="btn primary vc-submit">
+        Sign in to workspace →
+      </button>
+
+    </form>
+
+    <p class="vc-register">
+      New to VolunteerConnect?
+      <a href="{% url 'register' %}">
+        Create an account
+      </a>
+    </p>
+
+    <div class="vc-security">
+      Secure access · Role-based management
+    </div>
+
+  </div>
+
 </section>
+
 {% endblock %}

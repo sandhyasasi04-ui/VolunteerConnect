@@ -32,7 +32,7 @@
     {% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}
   </div>
   <main class="wrap">{% block content %}{% endblock %}</main>
-  <script src="{% static 'planner/js/common.js' %}" defer></script>
+  <script src="{% static 'planner/js/common.js' %}?v=34" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

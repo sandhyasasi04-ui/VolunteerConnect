@@ -171,3 +171,622 @@ body.auth .wrap{display:grid;place-items:center;min-height:100vh}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .ribbon-track,.ticker-track{animation:none!important}.ribbon,.ticker-view{overflow-x:auto}
 }
+/* =====================================
+   VOLUNTEERCONNECT - NEW LOGIN DESIGN
+   ===================================== */
+
+.vc-login {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  width: min(1050px, 100%);
+  min-height: 580px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0,0,0,.3);
+}
+
+.vc-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 45px;
+  background: linear-gradient(
+    145deg, #102b50, #0b645e
+  );
+  color: #ffffff;
+}
+
+.vc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 45px;
+}
+
+.vc-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.vc-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a7f3d0;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.vc-illustration {
+  font-size: 75px;
+  margin-bottom: 20px;
+}
+
+.vc-slide {
+  min-height: 250px;
+  animation: vcFade .6s ease;
+}
+
+.vc-slide[hidden] {
+  display: none;
+}
+
+.vc-slide h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+}
+
+.vc-slide p {
+  color: #d1e5e5;
+  font-size: 16px;
+}
+
+@keyframes vcFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.vc-dots {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0 30px;
+}
+
+.vc-dot {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255,255,255,.4);
+  cursor: pointer;
+  padding: 0;
+}
+
+.vc-dot.active {
+  width: 30px;
+  background: #34d399;
+}
+
+.vc-footer {
+  font-size: 13px;
+  color: #b8d6d6;
+}
+
+.vc-form-panel {
+  padding: 35px 45px;
+  background: #111e33;
+  color: #f1f5f9;
+}
+
+.vc-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 25px;
+}
+
+.vc-theme {
+  border: 1px solid #64748b;
+  border-radius: 20px;
+  padding: 7px 13px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.vc-form-panel h1 {
+  margin-top: 20px;
+  font-size: 30px;
+}
+
+.vc-form-panel form {
+  margin-top: 25px;
+}
+
+.vc-form-panel input {
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+.vc-password {
+  position: relative;
+}
+
+.vc-password input {
+  padding-right: 70px;
+}
+
+#vc-password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #34d399;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.vc-submit {
+  min-height: 48px;
+  margin-top: 10px;
+  background: #10b981 !important;
+  color: #032a28 !important;
+}
+
+.vc-register {
+  margin-top: 25px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.vc-security {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Light theme for login */
+
+body.auth.vc-light {
+  background: #e8eef5;
+}
+
+body.vc-light .orbs {
+  display: none;
+}
+
+body.vc-light .vc-form-panel {
+  background: #ffffff;
+  color: #172033;
+}
+
+body.vc-light .vc-form-panel input {
+  background: #f1f5f9;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+
+body.vc-light .vc-form-panel .muted,
+body.vc-light .vc-security {
+  color: #526176;
+}
+
+body.vc-light .vc-form-panel a,
+body.vc-light #vc-password-toggle {
+  color: #047857;
+}
+
+body.vc-light .vc-form-panel .error,
+body.vc-light .errorlist {
+  color: #b91c1c;
+}
+
+@media (max-width: 760px) {
+  .vc-login {
+    grid-template-columns: 1fr;
+  }
+
+  .vc-showcase {
+    padding: 28px;
+  }
+
+  .vc-brand {
+    margin-bottom: 20px;
+  }
+
+  .vc-slide {
+    min-height: 180px;
+  }
+
+  .vc-illustration {
+    font-size: 45px;
+  }
+
+  .vc-form-panel {
+    padding: 28px;
+  }
+}
+/* =========================================
+   VOLUNTEERCONNECT - DASHBOARD UPGRADE
+   ========================================= */
+
+.vc-dashboard {
+    display: grid;
+    gap: 22px;
+}
+
+/* Dashboard welcome banner */
+
+.vc-dashboard .vc-dash-hero {
+    background: linear-gradient(125deg, #10283b, #10483e);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    border-radius: 22px;
+    padding: 32px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.vc-eyebrow {
+    display: inline-block;
+    color: #6ee7b7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.vc-dash-hero h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.vc-dash-hero .muted {
+    color: #cbd5e1;
+}
+
+.vc-hero-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* Statistics cards */
+
+.vc-dashboard .vc-dash-stats {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+}
+
+.vc-dashboard .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.vc-dashboard .stat:hover {
+    transform: translateY(-4px);
+    border-color: var(--teal);
+}
+
+.vc-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(34, 211, 182, 0.12);
+    border-radius: 12px;
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: var(--teal);
+}
+
+.vc-dashboard .stat .num {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.vc-dashboard .stat label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Dashboard layout */
+
+.vc-dashboard .vc-dash-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 22px;
+    align-items: start;
+}
+
+.vc-dashboard .side {
+    display: grid;
+    gap: 18px;
+}
+
+.vc-dashboard .panel {
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.vc-dashboard h2 {
+    font-size: 21px;
+}
+
+/* Search and filter panel */
+
+.vc-filter-panel {
+    margin: 16px 0 20px;
+    display: grid;
+    gap: 16px;
+}
+
+#vc-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 14px;
+}
+
+#vc-search::placeholder {
+    color: var(--muted);
+}
+
+#vc-search:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.vc-zone-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vc-zone-filters .btn {
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+.vc-filter-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.vc-filter-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.vc-filter-options input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #10b981;
+    margin: 0;
+}
+
+#vc-result-count {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Improved shift cards */
+
+.vc-dashboard .shift-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 290px), 1fr)
+    );
+    gap: 16px;
+}
+
+.vc-dashboard .shift {
+    border-radius: 18px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.vc-dashboard .shift:hover {
+    border-color: var(--teal);
+    transform: translateY(-3px);
+}
+
+.vc-dashboard .shift-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.vc-dashboard .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vc-dashboard .btn {
+    border-radius: 10px;
+}
+
+.vc-dashboard .ring {
+    flex-shrink: 0;
+}
+
+.vc-dashboard .shift.full {
+    border-color: rgba(251, 191, 36, 0.35);
+}
+
+.vc-dashboard .shift.mine {
+    border-color: rgba(52, 211, 153, 0.55);
+}
+
+/* Live connection and activity */
+
+.vc-dashboard .ticker {
+    border-radius: 12px;
+    margin: 0;
+}
+
+.vc-dashboard .live {
+    border-radius: 12px;
+}
+
+#vc-retry {
+    border-color: #f59e0b;
+    color: #fbbf24;
+}
+
+.vc-dashboard [hidden] {
+    display: none !important;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 1100px) {
+    .vc-dashboard .vc-dash-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .vc-dashboard .vc-dash-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .vc-dashboard .vc-dash-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .vc-hero-tools {
+        align-items: flex-start;
+    }
+
+    .vc-dashboard .vc-dash-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vc-dashboard .stat {
+        padding: 15px;
+    }
+
+    .vc-dashboard .stat .num {
+        font-size: 27px;
+    }
+
+    .vc-dashboard .shift-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vc-dashboard .panel {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-dashboard .stat,
+    .vc-dashboard .shift {
+        transition: none;
+    }
+
+    .vc-dashboard .stat:hover,
+    .vc-dashboard .shift:hover {
+        transform: none;
+    }
+}
+
+/* END OF DASHBOARD UPGRADE */
+/* Dashboard width and overflow correction */
+
+body.dash .wrap {
+    width: 100%;
+    max-width: 1240px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.vc-dashboard {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.vc-dashboard > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.vc-dashboard .ticker {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.vc-dashboard .ticker-view {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.vc-dashboard .vc-dash-stats {
+    width: 100%;
+}
+
+.vc-dashboard .stat {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.vc-dashboard .vc-dash-layout > *,
+.vc-dashboard .shift-body {
+    min-width: 0;
+}
+
+.vc-dashboard .vc-dash-hero {
+    flex-wrap: wrap;
+}
+
+.vc-dashboard .vc-dash-hero > div {
+    min-width: 0;
+}
+
+.vc-dashboard .shift-title {
+    overflow-wrap: anywhere;
+}
+
+/* End of alignment correction */

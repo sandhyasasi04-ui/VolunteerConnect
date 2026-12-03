@@ -32,6 +32,7 @@
     liveTitle.textContent = title;
     liveSub.textContent = sub;
     app.classList.toggle("stale", state === "stale");
+    $("vc-retry").hidden = state !== "stale";
   }
 
   /* ---------- count-up numbers ---------- */
@@ -123,7 +124,102 @@
       card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
     }
   }
+/* ---------- dashboard filters ---------- */
 
+  let allShifts = [];
+  let selectedZone = "";
+
+  const searchInput = $("vc-search");
+  const availableInput = $("vc-available");
+  const myShiftsInput = $("vc-my-shifts");
+  const zoneFilters = $("vc-zone-filters");
+  const resultCount = $("vc-result-count");
+
+  function applyFilters() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    const filtered = allShifts.filter((s) => {
+      const text = [s.title, s.event, s.zone]
+        .join(" ").toLowerCase();
+
+      return (
+        (!query || text.includes(query)) &&
+        (!selectedZone || s.zone === selectedZone) &&
+        (!availableInput.checked || s.vacancies > 0) &&
+        (!myShiftsInput.checked ||
+          ["confirmed", "waitlisted"].includes(s.my_status))
+      );
+    });
+
+    renderShifts(filtered);
+
+    resultCount.textContent =
+      "Showing " + filtered.length +
+      " of " + allShifts.length + " shifts";
+  }
+
+  function updateZoneFilters(zones) {
+    const names = [...new Set(zones.map(z => z.name))];
+
+    $("vc-zone-count").textContent = names.length;
+
+    if (selectedZone && !names.includes(selectedZone)) {
+      selectedZone = "";
+    }
+
+    zoneFilters.replaceChildren();
+
+    ["", ...names].forEach((name) => {
+      const button = el(
+        "button",
+        "btn small " +
+          (selectedZone === name ? "primary" : "ghost"),
+        name || "All zones"
+      );
+
+      button.type = "button";
+      button.dataset.zone = name;
+      button.setAttribute(
+        "aria-pressed",
+        String(selectedZone === name)
+      );
+
+      zoneFilters.appendChild(button);
+    });
+  }
+
+  zoneFilters.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-zone]");
+    if (!button) return;
+
+    selectedZone = button.dataset.zone;
+
+    zoneFilters.querySelectorAll("button").forEach((b) => {
+      const active = b.dataset.zone === selectedZone;
+      b.classList.toggle("primary", active);
+      b.classList.toggle("ghost", !active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+
+    applyFilters();
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+  availableInput.addEventListener("change", applyFilters);
+  myShiftsInput.addEventListener("change", applyFilters);
+
+  $("vc-clear-filters").addEventListener("click", () => {
+    searchInput.value = "";
+    availableInput.checked = false;
+    myShiftsInput.checked = false;
+    selectedZone = "";
+
+    zoneFilters.querySelector('button[data-zone=""]').click();
+  });
+
+  $("vc-retry").addEventListener("click", refresh);
+
+  /* ---------- end dashboard filters ---------- */
   function renderShifts(list) {
     const ids = new Set(list.map((s) => s.id));
     cards.forEach((card, id) => {
@@ -205,7 +301,14 @@
       fails = 0; lastOk = state.server_time;
       setLive("live", "Live", "Last updated " + state.server_time);
       Object.entries(state.stats).forEach(([k, v]) => { const n = document.querySelector('[data-stat="' + k + '"]'); if (n) countTo(n, v); });
-      renderShifts(state.shifts); renderZones(state.zones); renderNews(state.announcements); renderFeed(state.feed); renderTicker(state);
+      allShifts = state.shifts;
+updateZoneFilters(state.zones);
+applyFilters();
+
+renderZones(state.zones);
+renderNews(state.announcements);
+renderFeed(state.feed);
+renderTicker(state);
       if (state.pending_roles) $("hero-sub").textContent = state.pending_roles + " role request(s) waiting for your approval.";
     } catch (err) {
       fails += 1;
